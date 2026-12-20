@@ -1,7 +1,6 @@
 //Maqsad Nahi Bhoolna
 #pragma GCC optimize("Ofast")
 #pragma GCC optimize("unroll-loops")
-#pragma GCC target("avx,avx2,fma")
 
 #include <bits/stdc++.h>
 #include <ext/pb_ds/assoc_container.hpp>
@@ -22,6 +21,7 @@ using ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statisti
 #define re return 0
 #define fs first
 #define sc second
+#define pb push_back
 #define MOD 1000000007
 #define pii pair<ll,ll>
 

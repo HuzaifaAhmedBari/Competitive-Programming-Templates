@@ -40,7 +40,7 @@ bool find_negative_cycle(ll n, const vector<Edge> &edges) {
 	ll x = -1;
 
 	for (const Edge &e : edges) {
-		if (dist[e.u] + e.w < dist[e.v]) {
+		if (dist[e.u] < LLONG_MAX && dist[e.u] + e.w < dist[e.v]) {
 			dist[e.v] = dist[e.u] + e.w;
 			parent[e.v] = e.u;
 			x = e.v;
@@ -50,6 +50,7 @@ bool find_negative_cycle(ll n, const vector<Edge> &edges) {
 	if (x == -1)
 		return false; // No negative cycle
 
+	cycle.clear();
 	// Recover the cycle
 	for (ll i = 0; i < n; ++i)
 		x = parent[x]; // x is guaranteed to be inside the cycle

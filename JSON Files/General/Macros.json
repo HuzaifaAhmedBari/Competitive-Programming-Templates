@@ -25,6 +25,7 @@
 			"#define re return 0",
 			"#define fs first",
 			"#define sc second",
+			"#define pb push_back",
 			"#define MOD 1000000007",
 			"#define pii pair<ll,ll>",
 			"",
