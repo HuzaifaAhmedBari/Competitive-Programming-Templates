@@ -6,7 +6,7 @@ struct Fenwick {
         init(n);
     }
 
-    void init(int n_) {
+        void init(int n_) {
         n = n_;
         bit.assign(n + 1, 0);
     }
@@ -31,18 +31,16 @@ struct Fenwick {
         return query(r) - (l ? query(l - 1) : 0);
     }
 
-    // find smallest index with prefix sum >= k
-    // assumes all frequencies are non-negative
-    int kth(long long k) {
+    // Return smallest index with prefix sum >= k
+    // Requires non-negative frequencies, n>0 and k>0
+    int kth(long long k) const {
         int pos = 0;
-        long long sum = 0;
-        int logn = 31 - __builtin_clz(n);
-        for (int i = 1 << logn; i > 0; i >>= 1) {
-            if (pos + i <= n && sum + bit[pos + i] < k) {
-                sum += bit[pos + i];
+        for(int i = 1<<(31 - __builtin_clz(n)); i>0; i >>= 1) {
+            if(i<=n - pos and bit[pos + i]<k) {
+                k -= bit[pos + i];
                 pos += i;
             }
         }
-        return pos; // 0-based index
+        return pos==n ? -1 : pos;
     }
 };
